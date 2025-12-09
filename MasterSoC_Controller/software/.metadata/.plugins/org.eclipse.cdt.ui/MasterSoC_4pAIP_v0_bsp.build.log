@@ -1,0 +1,6 @@
+15:19:12 **** Clean-only build of configuration Nios II for project MasterSoC_4pAIP_v0_bsp ****
+make clean 
+[BSP clean complete]
+
+15:19:14 Build Finished (took 1s.769ms)
+
