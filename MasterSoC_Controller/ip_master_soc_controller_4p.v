@@ -12,7 +12,8 @@ module ip_master_soc_controller_4p
 	 
 	 input  wire                 uart_rxd,       
 	 output wire                 uart_txd,
-	 output wire [9:0]           leds,    
+	 output wire [31:0]          gpio_out,    
+	 input  wire [31:0]          gpio_in,    
     input  wire                 MISO,
 	 output wire                 MOSI,
 	 output wire                 SCLK,
@@ -98,7 +99,7 @@ module ip_master_soc_controller_4p
     );
         
 
-    master_nios_multiple_slave u0 (
+    core_msc u0 (
         .clk_clk                              ( i_clk              ),
         .reset_reset_n                        ( i_rst_a            ),
  
@@ -109,7 +110,7 @@ module ip_master_soc_controller_4p
         .aip_up_0_aip_write                   ( w_writeAIP_uP      ),
 		  .start_up_0_export                    ( w_startIPcore_uP   ),  
 
-        .int_ip_s0_export                     ( i_int_IP           ),
+        .int_0_export                         ( i_int_IP           ),
 		  
         .port_s0_aip_dataout                  ( i_dataOutAIP_IP_s0 ),
         .port_s0_aip_int                      ( 1'b0               ),// Input Int
@@ -150,8 +151,17 @@ module ip_master_soc_controller_4p
 		  
         .uart_rxd                             ( uart_rxd           ),             
         .uart_txd                             ( uart_txd           ),    
-        .leds_export                          ( leds               )          
+        .gpio_out_export                      ( gpio_out           ),
+		  .gpio_in_export                       ( gpio_in            ),
+		  
+		  .i2c_sda_in                           (),           //        i2c.sda_in
+        .i2c_scl_in                           (),           //           .scl_in
+        .i2c_sda_oe                           (),           //           .sda_oe
+        .i2c_scl_oe                           ()           //           .scl_oe
+		  
 
  );
 
+
+ 
  endmodule

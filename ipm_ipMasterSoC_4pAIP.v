@@ -126,11 +126,18 @@ module ipm_ipMasterSoC_4pAIP
         .o_writeAIP_IP_s2   ( w_write_s2      ),   
         .i_dataOutAIP_IP_s2 ( w_dataOut_s2    ),
         .o_start_IP_s2      ( w_start_s2      ),
+		  
+		  .o_dataInAIP_IP_s3  ( w_dataIn_s3     ),  
+        .o_readAIP_IP_s3    ( w_read_s3       ),   
+        .o_configAIP_IP_s3  ( w_config_s3     ),  
+        .o_writeAIP_IP_s3   ( w_write_s3      ),   
+        .i_dataOutAIP_IP_s3 ( w_dataOut_s3    ),
+        .o_start_IP_s3      ( w_start_s3      ),
       
         .uart_rxd           ( uart_rxd ),       
         .uart_txd           ( uart_txd ),
 
-        .leds               ( leds ), 
+        .gpio_out           ( leds ), 
         .MISO               ( MISO ),
         .MOSI               ( MOSI ),
         .SCLK               ( SCLK ),
